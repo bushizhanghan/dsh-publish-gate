@@ -51,9 +51,9 @@ try {
   )
   const skill = seen[0] || {}
   results.push(
-    ["a publish-gate skill is registered for the same phrasings",
-      seen.length === 1 && skill.name === "publish-gate" && /能不能发/.test(skill.description || "") && /发版/.test(skill.description || "") && /publish_gate_ship/.test(skill.content || ""),
-      JSON.stringify({ n: seen.length, name: skill.name || null })],
+    ["a publish-gate skill is registered for the same phrasings, with a source the host validates",
+      seen.length === 1 && skill.name === "publish-gate" && typeof skill.source === "string" && /能不能发/.test(skill.description || "") && /发版/.test(skill.description || "") && /publish_gate_ship/.test(skill.content || ""),
+      JSON.stringify({ n: seen.length, name: skill.name || null, source: skill.source ?? null })],
   )
 }
 
