@@ -54,6 +54,9 @@ try {
     ["a publish-gate skill is registered for the same phrasings",
       seen.length === 1 && skill.name === "publish-gate" && /能不能发/.test(skill.description || "") && /发版/.test(skill.description || "") && /publish_gate_ship/.test(skill.content || ""),
       JSON.stringify({ n: seen.length, name: skill.name || null })],
+    ["the skill record carries the source/provider fields 0.2.2 hosts require",
+      typeof skill.source === "string" && typeof skill.provider === "string",
+      JSON.stringify({ source: skill.source || null, provider: skill.provider || null })],
   )
 }
 
